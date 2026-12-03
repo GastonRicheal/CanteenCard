@@ -1,3 +1,9 @@
+| Name | English Name | Student ID |
+| --- | --- | --- |
+| 吕松原 | Noah | 2023901706 |
+| 虞盎然 | Terry | 2023900899 |
+| 张方煜辰 | Gaston | 2023901700 |
+
 # CanteenCard
 
 The campus canteen card. Students keep money on their card, send money to a friend with a
