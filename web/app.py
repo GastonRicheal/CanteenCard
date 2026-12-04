@@ -259,6 +259,8 @@ def api_receipt(receipt_id):
     if not rows:
         return jsonify({"error": "not found"}), 404
     receipt = rows[0]
+    if ident.get("username") not in (receipt["sender"], receipt["receiver"]):
+        return jsonify({"error": "forbidden"}), 403
     receipt["amount"] = str(receipt["amount"])
     receipt["created_at"] = receipt["created_at"].isoformat(sep=" ", timespec="seconds")
     return jsonify(receipt)
