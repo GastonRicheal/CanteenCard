@@ -7,3 +7,6 @@ venv/
 # Local settings
 .env
 .env.local
+
+# Test cookies
+*.jar
