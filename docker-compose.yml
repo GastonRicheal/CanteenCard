@@ -34,7 +34,9 @@ services:
       db:
         condition: service_healthy
     volumes:
-      - .:/project
+      # Read-only: the code is copied into the image at build time, so the container
+      # never needs to write on the host checkout.
+      - .:/project:ro
 
 volumes:
   pgdata:
