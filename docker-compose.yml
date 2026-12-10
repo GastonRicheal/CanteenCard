@@ -23,7 +23,9 @@ services:
       DB_NAME: canteencard
       DB_USER: canteencard
       POSTGRES_PASSWORD: canteen_pg_pw_2025
-      SECRET_KEY: dev-session-key
+      # Empty by default: app.py then generates a random key at start.
+      # Put SECRET_KEY=... in .env (never in git) to keep sessions across a restart.
+      SECRET_KEY: ${SECRET_KEY:-}
     ports:
       - "8081:5000"
     depends_on:

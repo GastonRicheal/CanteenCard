@@ -9,6 +9,7 @@ import hmac
 import time
 import base64
 import hashlib
+import secrets
 import subprocess
 from decimal import Decimal, InvalidOperation
 
@@ -25,7 +26,10 @@ DB_NAME = os.environ.get("DB_NAME", "canteencard")
 DB_USER = os.environ.get("DB_USER", "canteencard")
 DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "")
 JWT_SECRET = os.environ.get("JWT_SECRET", "supersecret")
-SECRET_KEY = os.environ.get("SECRET_KEY", "dev-session-key")
+# No default: a secret that is written in git is not a secret. Anyone who reads the
+# source could sign a session cookie for any user, admin included. When SECRET_KEY is
+# not set the app makes a random key at start, so old cookies stop working on restart.
+SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 LOG_FILE = os.environ.get("CANTEENCARD_LOG", "/var/log/canteencard/app.log")
 EXPORT_DIR = "/app/exports/"
