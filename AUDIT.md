@@ -33,4 +33,4 @@ One row per flaw. Every row needs an attack that **you ran yourself** on your ow
 
 ## The most severe flaw
 
-The worst flaw is C1: the session cookie is signed with `dev-session-key`, a value written in `docker-compose.yml` and in `app.py`. Anybody who can read the repository can sign a cookie that says `{"user_id":1,"role":"admin"}` and is the administrator: no password, no exploit, one command, and the wallet page even hands out the API token. We removed the default secret (the key comes from the environment, and `app.py` generates a random one when it is empty), so the same cookie now gets a 302 to `/login`.
+The worst flaw is C1: the session cookie is signed with `dev-session-key`, a value written in `docker-compose.yml` and in `app.py`. Anybody who can read the repository can sign a cookie that says `{"user_id":1,"role":"admin"}` and is the administrator: no password, no exploit, one command. We removed the default secret (the key comes from the environment, and `app.py` generates a random one when it is empty), so the same cookie now gets a 302 to `/login`.
