@@ -22,7 +22,7 @@ CREATE TABLE transactions (
 );
 
 -- admin (id 1), cashiers (ids 2..3)
-INSERT INTO users (username,password,role,balance) VALUES ('admin','scrypt:32768:8:1$F5WEL7Ghv0G8qC9Q$27823d1a2aaec099380d8e7aa2c21bbc932cda35e6684fe40607dbaf2dbc8a3eaeb05c17cfd23930fd72e2437e9aeba42d6d7057bcf9ada7fd3b7b49c1e64228','admin',0);
+INSERT INTO users (username,password,role,balance) VALUES ('admin','scrypt:32768:8:1$G28H0mszKVKsHwcY$393413f9c376d369a631a47e400259280be520fb7e9bdab83f73eca827cdd428ed24e4c6414962f2f01d2f7b3eefc73b191036c52ad1bba819723386138d9df9','admin',0);
 INSERT INTO users (username,password,role,balance) VALUES ('cashier.wu','scrypt:32768:8:1$rV7JKWRlbDxREewR$ea0348a380a050d57c4b5f095305742ddf7fcef72cae3f4346786db16067e866fdca4892e6dfb67d3ee34ec0fc08bd93d849565693042a34d961667f44b366ae','cashier',0);
 INSERT INTO users (username,password,role,balance) VALUES ('cashier.diaz','scrypt:32768:8:1$8Njr6nlin2CVA0MV$2f803e9976bdcae87f28a957701e301ad6d060546dfde10d25b8d98c8e4015449e6ceedf64dc26fb34a8e8953198e8b59bc3975494a55e0f55db5af69e7d98d9','cashier',0);
 
