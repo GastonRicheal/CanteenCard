@@ -81,7 +81,10 @@ def verify_password(stored, password):
     if stored.startswith(("scrypt:", "pbkdf2:")):
         return check_password_hash(stored, password)
     if len(stored) == 32:  # legacy seed row: 32 hex characters = MD5
-        return hmac.compare_digest(stored, hashlib.md5(password.encode()).hexdigest())
+        # Only reads a row written by the old seed and login() replaces it with a
+        # scrypt hash; no new password is ever stored this way. Not a security use.
+        legacy = hashlib.md5(password.encode(), usedforsecurity=False).hexdigest()  # nosec B324
+        return hmac.compare_digest(stored, legacy)
     return False
 
 
