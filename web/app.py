@@ -411,4 +411,7 @@ def healthz():
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # Debug is off unless FLASK_DEBUG=1. With debug on, every uncaught error serves the
+    # Werkzeug debugger: source code, the stack, and a console that runs commands.
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host="0.0.0.0", port=5000, debug=debug)
