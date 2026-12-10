@@ -9,7 +9,9 @@ services:
       - pgdata:/var/lib/postgresql/data
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5433:5432"
+      # Loopback only: the app talks to db on the compose network, so the host
+      # never needs the database on a public interface.
+      - "127.0.0.1:5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U canteencard -d canteencard"]
       interval: 3s
