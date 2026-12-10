@@ -22,23 +22,23 @@ CREATE TABLE transactions (
 );
 
 -- admin (id 1), cashiers (ids 2..3)
-INSERT INTO users (username,password,role,balance) VALUES ('admin','6ada084e96f5b497ba8b397fd641e9f5','admin',0);
-INSERT INTO users (username,password,role,balance) VALUES ('cashier.wu','c378985d629e99a4e86213db0cd5e70d','cashier',0);
-INSERT INTO users (username,password,role,balance) VALUES ('cashier.diaz','4c39e90d6a5c38a3f8a9b1f05840f240','cashier',0);
+INSERT INTO users (username,password,role,balance) VALUES ('admin','scrypt:32768:8:1$F5WEL7Ghv0G8qC9Q$27823d1a2aaec099380d8e7aa2c21bbc932cda35e6684fe40607dbaf2dbc8a3eaeb05c17cfd23930fd72e2437e9aeba42d6d7057bcf9ada7fd3b7b49c1e64228','admin',0);
+INSERT INTO users (username,password,role,balance) VALUES ('cashier.wu','scrypt:32768:8:1$rV7JKWRlbDxREewR$ea0348a380a050d57c4b5f095305742ddf7fcef72cae3f4346786db16067e866fdca4892e6dfb67d3ee34ec0fc08bd93d849565693042a34d961667f44b366ae','cashier',0);
+INSERT INTO users (username,password,role,balance) VALUES ('cashier.diaz','scrypt:32768:8:1$8Njr6nlin2CVA0MV$2f803e9976bdcae87f28a957701e301ad6d060546dfde10d25b8d98c8e4015449e6ceedf64dc26fb34a8e8953198e8b59bc3975494a55e0f55db5af69e7d98d9','cashier',0);
 
 -- students (ids 4..15)
-INSERT INTO users (username,password,role,balance) VALUES ('alice','15da1f78ad7d474862865bab1aab4d51','student',20.00);
-INSERT INTO users (username,password,role,balance) VALUES ('bob','f64ec58f956f20eb2b94f83a93d89993','student',12.50);
-INSERT INTO users (username,password,role,balance) VALUES ('carol','76725732e76a941ff7f1a2f38c067e9a','student',31.00);
-INSERT INTO users (username,password,role,balance) VALUES ('dave','5f69b00e9bbb4304d61d12867aa5e901','student',8.20);
-INSERT INTO users (username,password,role,balance) VALUES ('eve','b4b293cf828c50fc2432a8286d4c1ec5','student',45.00);
-INSERT INTO users (username,password,role,balance) VALUES ('frank','ae72f8bb484e2549b4655cf536917a42','student',3.80);
-INSERT INTO users (username,password,role,balance) VALUES ('grace','fd9197fe281a4e6824aeff0d73dc8fdc','student',17.40);
-INSERT INTO users (username,password,role,balance) VALUES ('heidi','5ae469c121b88dc7408f8ffe4acb27e6','student',22.00);
-INSERT INTO users (username,password,role,balance) VALUES ('ivan','fe2bca17ed0b598713aa4ef2bd82d7eb','student',9.90);
-INSERT INTO users (username,password,role,balance) VALUES ('judy','8efb6d0ae5882e507973ec61abd11cd1','student',60.00);
-INSERT INTO users (username,password,role,balance) VALUES ('mallory','8bb91762ee22e42c6c6a7b8d62756da4','student',14.30);
-INSERT INTO users (username,password,role,balance) VALUES ('niaj','62645d998d5e4e1268566af5def017ce','student',27.75);
+INSERT INTO users (username,password,role,balance) VALUES ('alice','scrypt:32768:8:1$EathCLNAeIHSVpA2$84a13b8864924aef4d735ffbe0ab8cde43c77e5f5c6f6e0ab31b44232cd1190d725b8b93b388e4afe18693d3c91e52c4056d48af2c8591f682b54c855b99871b','student',20.00);
+INSERT INTO users (username,password,role,balance) VALUES ('bob','scrypt:32768:8:1$3RTlSvghraVMttnT$8f94764b41e37047e9c09e2657d268784a6b7a451979ae7ff1398e483cad86c6d76ea1ad305c9cc3a8cd65f021042ba71274f82d13c6443e58a9d5961992a9eb','student',12.50);
+INSERT INTO users (username,password,role,balance) VALUES ('carol','scrypt:32768:8:1$ikqm0yOBqqxszGQ6$4e88f857b19c6280c1915d4df2f673dbeeea88da3d27c4ce3c52a1c76aadc28a367330c487772ba0daff44b98cb2cace94ecd714eb6140fd577aa6c0ef715ba2','student',31.00);
+INSERT INTO users (username,password,role,balance) VALUES ('dave','scrypt:32768:8:1$7bAMMpP8OTL33pVU$b23d39a48d72d55a23c952672cc135108c55de7d45f34b7e5811a0abe3cd507bfe4a9bb6f65f95946253130da637b2ea6450eba8a2a9bd4bcdad64e016c763ff','student',8.20);
+INSERT INTO users (username,password,role,balance) VALUES ('eve','scrypt:32768:8:1$k8wb5uouqo8t47wC$2e06208aca7e236fc7cdeec7bf271025e75c1e33e1f44da36ab00a6488fd30a9e3a91ba94099f1bce8f16b207230eda3a3b56d5609fa645f9d20d7d9ab961225','student',45.00);
+INSERT INTO users (username,password,role,balance) VALUES ('frank','scrypt:32768:8:1$IGZQFewJtEUBfJis$6659484ea1d5259a711c58fb377012a36dc8cfa46a60bbfb33337fb900e9532a91d42388a5c033443bd6be16c06de46252455d6012396abcabc9e3261f20e80a','student',3.80);
+INSERT INTO users (username,password,role,balance) VALUES ('grace','scrypt:32768:8:1$O4Dx3CFuYgXGZtm6$097270888c45a0985a82260c7259489444cceb099a3f23fbef6074cbec92408338533a615cfe38d178f91aec78c03ddeef2f4bfee39d45c4a2e9d2042d264dd3','student',17.40);
+INSERT INTO users (username,password,role,balance) VALUES ('heidi','scrypt:32768:8:1$JRjzEiNSyCN1WlEY$b2a6b7dbc08e34f5af4989b22125df3a4086340cae654d7072206bcd11ec6e7b4f2a45ef67e35ad2caa152f4d42210ca7dd7b6c6fcb61186694aa58541c4899c','student',22.00);
+INSERT INTO users (username,password,role,balance) VALUES ('ivan','scrypt:32768:8:1$kzrJmqqK2x0xVJki$36b1a76de1e60d6ca56f4827453526b9a78c3c902e42896acb9e0ba99cf30cb28f95c092418512edac28ddd538683f71f0a70b1fa94148fd701f454caae8d41a','student',9.90);
+INSERT INTO users (username,password,role,balance) VALUES ('judy','scrypt:32768:8:1$1HI52QrOjur3nt3H$79d8ce4edfac80825f91a6785b2822c1c2a4614a92e40907428ed22c11a8173a9e55fb4b732cf8481337aeafa77005bc439f8a672cff54ebaaa6aa21004c4a44','student',60.00);
+INSERT INTO users (username,password,role,balance) VALUES ('mallory','scrypt:32768:8:1$bv7AYCr4ENwKNvYH$50c27d6948ace88954346cc3e5a86f86ddc8d553cb9870bd141674a2cf55da7de44b406a694efe554d1542ccf36db66899943db283ca5e55c6ad6c32a9a537c6','student',14.30);
+INSERT INTO users (username,password,role,balance) VALUES ('niaj','scrypt:32768:8:1$UdZzol8tcyVezqer$68c950f284aa940ac1a457bfe6e356cfeabdbd1a71a728162742a07d4ff380d52857a9d4f969c5a29ffe44a4fc181876c51849899e1465bdc2717c3c1490431d','student',27.75);
 
 -- transactions (ids 1..25)
 INSERT INTO transactions (kind,from_id,to_id,amount,message,created_at) VALUES ('transfer',5,6,4.50,'Thanks for lunch!',TIMESTAMP '2026-11-02 12:00:00' + INTERVAL '1 days');

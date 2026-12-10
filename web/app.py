@@ -19,6 +19,7 @@ from flask import (
     Flask, request, session, redirect, url_for,
     render_template, jsonify, flash,
 )
+from werkzeug.security import check_password_hash, generate_password_hash
 
 # --- Configuration ------------------------------------------------------------
 DB_HOST = os.environ.get("DB_HOST", "db")
@@ -69,7 +70,19 @@ def query(sql, params=None):
 
 # --- Passwords ----------------------------------------------------------------
 def hash_password(password):
-    return hashlib.md5(password.encode()).hexdigest()
+    """Salted, slow hash (scrypt). MD5 has no salt and is far too fast to guess."""
+    return generate_password_hash(password)
+
+
+def verify_password(stored, password):
+    """Check a password against a new scrypt hash, or a legacy unsalted MD5 hash."""
+    if not stored:
+        return False
+    if stored.startswith(("scrypt:", "pbkdf2:")):
+        return check_password_hash(stored, password)
+    if len(stored) == 32:  # legacy seed row: 32 hex characters = MD5
+        return hmac.compare_digest(stored, hashlib.md5(password.encode()).hexdigest())
+    return False
 
 
 # --- API tokens (JWT, HS256) --------------------------------------------------
@@ -155,12 +168,15 @@ def login():
         username = request.form.get("username", "")
         password = request.form.get("password", "")
         rows = query(
-            "SELECT id, username, role FROM users "
-            "WHERE username = %s AND password = %s",
-            (username, hash_password(password)),
+            "SELECT id, username, role, password FROM users WHERE username = %s",
+            (username,),
         )
-        if rows:
-            user = rows[0]
+        user = rows[0] if rows else None
+        if user and verify_password(user["password"], password):
+            if not user["password"].startswith(("scrypt:", "pbkdf2:")):
+                # Legacy MD5 row: replace it with a salted hash now that we can.
+                query("UPDATE users SET password = %s WHERE id = %s",
+                      (hash_password(password), user["id"]))
             session["user_id"] = user["id"]
             session["username"] = user["username"]
             session["role"] = user["role"]
