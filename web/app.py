@@ -257,11 +257,11 @@ def search():
     if q:
         sql = (
             "SELECT id, username FROM users "
-            "WHERE role = 'student' AND username ILIKE '%" + q + "%' "
+            "WHERE role = 'student' AND username ILIKE %s "
             "ORDER BY username"
         )
         try:
-            results = query(sql)
+            results = query(sql, ("%" + q + "%",))
         except Exception as e:
             error = f"Search error: {e}"
     return render_template("search.html", q=q, results=results, error=error)
@@ -383,9 +383,11 @@ def admin_export_info():
     if not login_required("admin"):
         return redirect(url_for("login"))
     name = request.form.get("name", "")
+    if name != os.path.basename(name) or name in ("", ".", ".."):
+        return render_admin(f"Refused: {name!r} is not a plain file name.")
     result = subprocess.run(
-        "ls -l " + EXPORT_DIR + name,
-        shell=True, capture_output=True, text=True, timeout=10,
+        ["ls", "-l", EXPORT_DIR + name],
+        capture_output=True, text=True, timeout=10,
     )
     log(f"admin export-info name={name!r}")
     return render_admin(result.stdout + result.stderr)
