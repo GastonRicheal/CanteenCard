@@ -28,6 +28,9 @@ services:
       # Empty by default: app.py then generates a random key at start.
       # Put SECRET_KEY=... in .env (never in git) to keep sessions across a restart.
       SECRET_KEY: ${SECRET_KEY:-}
+      # Empty by default: app.py then generates a random JWT secret at start.
+      # Put JWT_SECRET=... in .env (never in git) to keep API tokens across a restart.
+      JWT_SECRET: ${JWT_SECRET:-}
     ports:
       - "8081:5000"
     depends_on:

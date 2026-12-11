@@ -26,7 +26,11 @@ DB_HOST = os.environ.get("DB_HOST", "db")
 DB_NAME = os.environ.get("DB_NAME", "canteencard")
 DB_USER = os.environ.get("DB_USER", "canteencard")
 DB_PASSWORD = os.environ.get("POSTGRES_PASSWORD", "")
-JWT_SECRET = os.environ.get("JWT_SECRET", "supersecret")
+# No default: a secret written in git is not a secret — anyone who read the source
+# could forge an API token for any role. Empty = a random secret at start, so old
+# tokens stop working on restart (they last an hour anyway, see JWT_LIFETIME).
+JWT_SECRET = os.environ.get("JWT_SECRET") or secrets.token_hex(32)
+JWT_LIFETIME = 3600  # seconds: an API token is valid for 1 hour
 # No default: a secret that is written in git is not a secret. Anyone who reads the
 # source could sign a session cookie for any user, admin included. When SECRET_KEY is
 # not set the app makes a random key at start, so old cookies stop working on restart.
@@ -104,6 +108,8 @@ def _sign(signing_input: str) -> str:
 
 
 def make_jwt(payload: dict) -> str:
+    now = int(time.time())
+    payload = {**payload, "iat": now, "exp": now + JWT_LIFETIME}
     header = _b64url(json.dumps({"alg": "HS256", "typ": "JWT"}).encode())
     body = _b64url(json.dumps(payload).encode())
     return f"{header}.{body}.{_sign(header + '.' + body)}"
@@ -120,6 +126,9 @@ def verify_jwt(token: str):
     if header.get("alg") != "HS256":
         return None
     if not hmac.compare_digest(_sign(header_b64 + "." + body_b64), signature):
+        return None
+    exp = payload.get("exp")
+    if not isinstance(exp, int) or exp < time.time():  # no expiry, or expired
         return None
     return payload
 
