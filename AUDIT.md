@@ -5,7 +5,7 @@
 | Name | GitHub login |
 |---|---|
 | 吕松原 (Noah) | NoahLightryyy |
-| 虞盎然 (Terry) |  |
+| 虞盎然 (Terry) | yuangran |
 | 张方煜辰 (Gaston) | GastonRicheal |
 
 ## Findings
